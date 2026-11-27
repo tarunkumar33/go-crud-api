@@ -4,7 +4,10 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 	"github.com/tarunkumar33/go-crud-api.git/config"
+	"github.com/tarunkumar33/go-crud-api.git/routes"
 )
 
 func main() {
@@ -15,5 +18,9 @@ func main() {
 			"message": "pong",
 		})
 	})
+		// Swagger route
+	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
+	routes.UserRoutes(router)
 	router.Run(":3000")
 }
